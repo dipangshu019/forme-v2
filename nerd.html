@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surprise!</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(
+                135deg,
+                #090979,
+                #2b1055,
+                #000000
+            );
+            color: white;
+            overflow: hidden;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            text-align: center;
+        }
+
+        .countdown {
+            font-size: clamp(100px, 25vw, 220px);
+            font-weight: 900;
+            animation: zoom 0.8s ease;
+            text-shadow: 0 0 30px #8b5cf6;
+        }
+
+        .message {
+            display: none;
+            font-size: clamp(38px, 9vw, 100px);
+            font-weight: 900;
+            line-height: 1.15;
+            letter-spacing: -3px;
+            background: linear-gradient(
+                90deg,
+                #ffcc70,
+                #ff8177,
+                #cf8bf3,
+                #80d0c7
+            );
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            animation: reveal 1s ease forwards;
+        }
+
+        .subtitle {
+            display: none;
+            margin-top: 25px;
+            font-size: clamp(16px, 3vw, 22px);
+            color: #c4b5fd;
+            animation: reveal 1.5s ease;
+        }
+
+        button {
+            display: none;
+            margin: 35px auto 0;
+            padding: 14px 30px;
+            border: 1px solid #a78bfa;
+            border-radius: 50px;
+            background: rgba(139, 92, 246, 0.2);
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #8b5cf6;
+            transform: scale(1.05);
+        }
+
+        @keyframes zoom {
+            0% {
+                transform: scale(0.3);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes reveal {
+            from {
+                opacity: 0;
+                transform: scale(0.5) translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .message {
+                letter-spacing: -1px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="countdown" id="countdown">3</div>
+
+        <h1 class="message" id="message">
+            BEHEN KE LAURE
+        </h1>
+
+        <p class="subtitle" id="subtitle">
+            Congratulations! Your horny level is officially 100%.
+        </p>
+
+        <button id="replay" onclick="startCountdown()">
+            Replay Surprise ↻
+        </button>
+
+    </div>
+
+    <script>
+        let count = 3;
+
+        const countdown = document.getElementById("countdown");
+        const message = document.getElementById("message");
+        const subtitle = document.getElementById("subtitle");
+        const replay = document.getElementById("replay");
+
+        function startCountdown() {
+
+            count = 3;
+
+            countdown.style.display = "block";
+            message.style.display = "none";
+            subtitle.style.display = "none";
+            replay.style.display = "none";
+
+            countdown.textContent = count;
+
+            const timer = setInterval(() => {
+
+                count--;
+
+                if (count > 0) {
+                    countdown.textContent = count;
+
+                    // Restart animation
+                    countdown.style.animation = "none";
+                    void countdown.offsetWidth;
+                    countdown.style.animation = "zoom 0.8s ease";
+
+                } else {
+
+                    clearInterval(timer);
+
+                    countdown.style.display = "none";
+
+                    message.style.display = "block";
+                    subtitle.style.display = "block";
+                    replay.style.display = "block";
+                }
+
+            }, 1000);
+        }
+
+        // Automatically start when webpage loads
+        startCountdown();
+
+    </script>
+
+</body>
+</html>
